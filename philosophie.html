@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philosophie &amp; objectifs &mdash; Cockpit'Gest</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --base: #1A1226; --base-800: #251B33; --base-700: #322545; --base-600: #3F2E57;
+  --accent: #A855F7; --accent-light: #C99BF5; --sidebar: #211A2E;
+  --info: #38BDF8; --green: #34D399; --red: #F87171; --orange: #FBBF24;
+  --text: #EDE7F4; --text-muted: #A99FB8; --border: #2E2440; --card: #251B33;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--base); color: var(--text); min-height: 100vh; line-height: 1.6; }
+nav { position: sticky; top: 0; z-index: 100; background: rgba(33,26,46,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(168,85,247,0.2); padding: 14px 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.nav-logo { font-size: 1.1rem; color: var(--accent-light); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color .2s; }
+nav a:hover { color: var(--accent-light); }
+.nav-badge { margin-left: auto; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4); color: var(--accent-light); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.hero { background: linear-gradient(135deg, #211A2E 0%, #2C2140 50%, #211A2E 100%); border-bottom: 1px solid rgba(168,85,247,0.15); padding: 56px 32px 44px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(168,85,247,0.12) 0%, transparent 70%); pointer-events: none; }
+.hero-label { display: inline-block; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: var(--accent-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px; position: relative; z-index: 1; }
+.hero .emoji { display: block; font-size: 2.4rem; margin-bottom: 8px; line-height: 1; }
+.hero h1 { font-size: 2.4rem; font-weight: 700; color: #FBFAFE; margin-bottom: 12px; letter-spacing: -0.02em; position: relative; z-index: 1; }
+.hero p { color: var(--text-muted); font-size: 0.95rem; max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 18px; position: relative; z-index: 1; }
+.hero-tag { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 0.72rem; padding: 3px 10px; border-radius: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(168,85,247,0.1); border-top: 1px solid rgba(168,85,247,0.1); border-bottom: 1px solid rgba(168,85,247,0.1); }
+.kpi-card { background: var(--base); padding: 26px 18px; text-align: center; transition: background .2s; }
+.kpi-card:hover { background: var(--base-800); }
+.kpi-value { font-size: 2rem; font-weight: 700; color: var(--accent-light); line-height: 1; margin-bottom: 8px; }
+.kpi-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+.main { max-width: 960px; margin: 0 auto; padding: 48px 24px 32px; }
+.section-title { font-size: 1.3rem; font-weight: 600; color: #FBFAFE; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(168,85,247,0.2); display: flex; align-items: center; gap: 12px; }
+.section-title .num { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: var(--accent-light); font-size: 0.75rem; font-weight: 700; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; }
+.section { margin-bottom: 48px; }
+.section-intro { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+.step-list { display: flex; flex-direction: column; gap: 14px; }
+.step-item { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
+.step-item:hover { border-color: rgba(168,85,247,0.25); }
+.step-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; flex-wrap: wrap; }
+.step-num { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--accent-light); background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2); padding: 6px 12px; border-radius: 6px; min-width: 50px; text-align: center; }
+.step-title { font-weight: 600; font-size: 0.95rem; flex: 1; color: #FBFAFE; }
+.step-body { padding: 0 20px 18px; border-top: 1px solid rgba(255,255,255,0.05); }
+.step-items { list-style: none; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.step-items li { font-size: 0.87rem; color: var(--text-muted); padding-left: 18px; position: relative; }
+.step-items li::before { content: '>'; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+.step-items li strong { color: var(--text); font-weight: 600; }
+.step-tip { background: rgba(168,85,247,0.06); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 14px; font-size: 0.85rem; color: var(--accent-light); }
+.step-tip strong { color: var(--accent); }
+.step-ok { background: rgba(52,211,153,0.06); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 14px; font-size: 0.85rem; color: #86EFAC; }
+.step-ok strong { color: var(--green); }
+.ref-block { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px 22px; margin-bottom: 14px; }
+.ref-block h3 { font-size: 1.05rem; color: #FBFAFE; margin-bottom: 10px; font-weight: 600; }
+.ref-block p, .ref-block li { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.ref-block p { margin-bottom: 8px; }
+.ref-block ul { padding-left: 18px; }
+.ref-block a { color: var(--accent-light); text-decoration: none; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; background: var(--card); border-radius: 8px; overflow: hidden; }
+.table th { text-align: left; padding: 10px 14px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted); }
+.table tr:last-child td { border-bottom: none; }
+.table td:first-child { color: var(--text); font-weight: 500; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--accent-light); }
+footer { text-align: center; padding: 28px 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.78rem; color: var(--text-muted); margin-top: 40px; }
+footer a { color: var(--accent-light); text-decoration: none; }
+@media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 1.8rem; } .main { padding: 32px 18px; } nav { padding: 12px 18px; gap: 18px; } .nav-badge { margin-left: 0; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index-complet.html" class="nav-logo">Cockpit'Gest Docs</a>
+  <a href="index-complet.html">Accueil</a>
+  <a href="notice-utilisation.html">Notice</a>
+  <a href="ref-faq.html">FAQ</a>
+  <span class="nav-badge">v0.1</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">POURQUOI COCKPIT'GEST</div>
+  <span class="emoji">&#127919;</span>
+  <h1>La philosophie &amp; les objectifs</h1>
+  <p>Pourquoi Cockpit'Gest existe, ce qu'il change dans votre fa&ccedil;on de piloter la communication et le d&eacute;veloppement commercial, et o&ugrave; il vous emm&egrave;ne. &Agrave; lire en premier pour comprendre l'esprit de l'outil.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Un seul cockpit</span>
+    <span class="hero-tag">Du lead au client</span>
+    <span class="hero-tag">ROI par canal</span>
+    <span class="hero-tag">Vous gardez la main</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-value">&#127919;</div><div class="kpi-label">Un seul cockpit</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#128200;</div><div class="kpi-label">Du lead au CA</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#129302;</div><div class="kpi-label">Elliot copilote</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#128274;</div><div class="kpi-label">Multi-entreprise</div></div>
+</div>
+
+<div class="main">
+
+  <div class="section" id="interet">
+    <div class="section-title"><span class="num">1</span> L'int&eacute;r&ecirc;t : le probl&egrave;me que &ccedil;a r&eacute;sout</div>
+    <p class="section-intro">La communication et le suivi commercial sont trop souvent &eacute;parpill&eacute;s.</p>
+    <div class="ref-block">
+      <h3>Un cockpit, au lieu de dix outils</h3>
+      <p>Un tableur pour les prospects, une bo&icirc;te mail pour les relances, un outil par r&eacute;seau social,
+         un autre pour les factures&hellip; Le fil se perd : on oublie une relance, on ne sait plus quel canal
+         a rapport&eacute; le client, on refait dix fois le m&ecirc;me message.</p>
+      <p>Cockpit'Gest rassemble tout au m&ecirc;me endroit : vos <strong>leads</strong>, vos <strong>contenus</strong>,
+         vos <strong>canaux</strong> de diffusion, votre <strong>pipeline</strong> commercial et votre
+         <strong>gestion</strong> &mdash; dans un seul espace, isol&eacute; par entreprise.</p>
+    </div>
+  </div>
+
+  <div class="section" id="philosophie">
+    <div class="section-title"><span class="num">2</span> La philosophie</div>
+    <p class="section-intro">Trois partis pris simples.</p>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <span class="step-title">Piloter par la traction, pas par l'activit&eacute;</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>Ce qui compte, ce n'est pas le nombre de posts : c'est le <strong>lead</strong> g&eacute;n&eacute;r&eacute;,
+            puis le <strong>client</strong> gagn&eacute;, puis le <strong>chiffre d'affaires</strong>.</li>
+            <li>Chaque action de com est reli&eacute;e &agrave; ce qu'elle produit (voir <a href="com-cockpit.html">ROI par canal</a>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <span class="step-title">Vous gardez la main</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li><a href="com-elliot.html">Elliot</a>, le copilote IA, <strong>propose</strong> (r&eacute;sume, sugg&egrave;re) ;
+            c'est vous qui d&eacute;cidez et validez.</li>
+            <li>Aucune action automatique dans votre dos.</li>
+          </ul>
+          <div class="step-ok"><strong>Bon r&eacute;flexe :</strong> un outil qui vous fait gagner du temps sans vous retirer le contr&ocirc;le.</div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">3</span>
+          <span class="step-title">Un espace par entreprise</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>L'isolation multi-entreprise permet de piloter plusieurs marques ou clients sans m&eacute;langer les donn&eacute;es.</li>
+            <li>Pens&eacute; pour les ind&eacute;pendants comme pour les agences.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="objectifs">
+    <div class="section-title"><span class="num">3</span> Les objectifs</div>
+    <p class="section-intro">Ce que l'outil cherche &agrave; vous faire gagner.</p>
+    <table class="table">
+      <thead><tr><th>Objectif</th><th>Concr&egrave;tement</th></tr></thead>
+      <tbody>
+        <tr><td>Centraliser</td><td>Com + leads + gestion au m&ecirc;me endroit</td></tr>
+        <tr><td>Mesurer</td><td>ROI par canal, conversion, chiffre d'affaires attribu&eacute;</td></tr>
+        <tr><td>Industrialiser la com</td><td>Un contenu, d&eacute;clin&eacute; sur vos m&eacute;dias (en construction)</td></tr>
+        <tr><td>Rester conforme</td><td>Consentement RGPD trac&eacute; sur vos contacts</td></tr>
+        <tr><td>Ne rien oublier</td><td>Relances et actions dues remont&eacute;es au m&ecirc;me endroit</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="demarche">
+    <div class="section-title"><span class="num">4</span> La d&eacute;marche, en bref</div>
+    <div class="ref-block">
+      <h3>De l'id&eacute;e &agrave; la publication</h3>
+      <p>Vous partez d'une id&eacute;e, vous la r&eacute;digez, vous ajoutez des images, vous la faites valider,
+         puis vous la diffusez sur vos canaux. C'est ce parcours que d&eacute;taille le guide
+         <a href="guide-creer-communication.html"><strong>Cr&eacute;er et d&eacute;cliner une communication</strong></a>,
+         &eacute;tape par &eacute;tape, en indiquant ce qui est disponible aujourd'hui et ce qui arrive.</p>
+    </div>
+  </div>
+
+  <div class="section" id="vision">
+    <div class="section-title"><span class="num">5</span> O&ugrave; va le produit</div>
+    <p class="section-intro">La direction, au-del&agrave; de ce qui est d&eacute;j&agrave; en service.</p>
+    <div class="ref-block">
+      <h3>La vision</h3>
+      <p>Cockpit'Gest vise &agrave; vous faire <strong>penser une communication une seule fois</strong>, puis &agrave;
+         la <strong>d&eacute;cliner automatiquement</strong> sur chacun de vos m&eacute;dias, avec une
+         <strong>retouche de texte assist&eacute;e</strong> adapt&eacute;e &agrave; chaque canal. Ces deux briques
+         sont <strong>en pr&eacute;paration</strong> ; le reste du parcours est d&eacute;j&agrave; l&agrave;.</p>
+    </div>
+  </div>
+
+  <div class="section" id="suite">
+    <div class="section-title"><span class="num">6</span> Pour aller plus loin</div>
+    <div class="ref-block">
+      <h3>Pages li&eacute;es</h3>
+      <p>&bull; <a href="guide-creer-communication.html">Cr&eacute;er et d&eacute;cliner une communication</a> &mdash; le parcours concret, pas &agrave; pas.</p>
+      <p>&bull; <a href="com-cockpit.html">Cockpit &amp; KPI</a> &mdash; piloter par la traction et le ROI.</p>
+      <p>&bull; <a href="index-complet.html">Sommaire de la documentation</a> &mdash; toutes les rubriques.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Cockpit'Gest &mdash; No Sage's Editor &mdash; v0.1 &middot; Documentation utilisateur
+  <br>
+  &#128231; <a href="mailto:contact@no-sages-editor.com">contact@no-sages-editor.com</a>
+  &middot;
+  <a href="index-complet.html">&larr; Documentation</a>
+  &middot;
+  <a href="juridique.html">Juridique</a>
+</footer>
+</body>
+</html>

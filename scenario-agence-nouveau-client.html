@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sc&eacute;nario agence : accueillir un nouveau client &mdash; Cockpit'Gest</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --base: #1A1226; --base-800: #251B33; --base-700: #322545; --base-600: #3F2E57;
+  --accent: #A855F7; --accent-light: #C99BF5; --sidebar: #211A2E;
+  --info: #38BDF8; --green: #34D399; --red: #F87171; --orange: #FBBF24;
+  --text: #EDE7F4; --text-muted: #A99FB8; --border: #2E2440; --card: #251B33;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--base); color: var(--text); min-height: 100vh; line-height: 1.6; }
+nav { position: sticky; top: 0; z-index: 100; background: rgba(33,26,46,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(168,85,247,0.2); padding: 14px 32px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.nav-logo { font-size: 1.1rem; color: var(--accent-light); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color .2s; }
+nav a:hover { color: var(--accent-light); }
+.nav-badge { margin-left: auto; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4); color: var(--accent-light); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.hero { background: linear-gradient(135deg, #211A2E 0%, #2C2140 50%, #211A2E 100%); border-bottom: 1px solid rgba(168,85,247,0.15); padding: 56px 32px 44px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 0%, rgba(168,85,247,0.12) 0%, transparent 70%); pointer-events: none; }
+.hero-label { display: inline-block; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: var(--accent-light); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 16px; position: relative; z-index: 1; }
+.hero .emoji { display: block; font-size: 2.4rem; margin-bottom: 8px; line-height: 1; }
+.hero h1 { font-size: 2.4rem; font-weight: 700; color: #FBFAFE; margin-bottom: 12px; letter-spacing: -0.02em; position: relative; z-index: 1; }
+.hero p { color: var(--text-muted); font-size: 0.95rem; max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 18px; position: relative; z-index: 1; }
+.hero-tag { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); font-size: 0.72rem; padding: 3px 10px; border-radius: 14px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(168,85,247,0.1); border-top: 1px solid rgba(168,85,247,0.1); border-bottom: 1px solid rgba(168,85,247,0.1); }
+.kpi-card { background: var(--base); padding: 26px 18px; text-align: center; transition: background .2s; }
+.kpi-card:hover { background: var(--base-800); }
+.kpi-value { font-size: 2rem; font-weight: 700; color: var(--accent-light); line-height: 1; margin-bottom: 8px; }
+.kpi-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; }
+.main { max-width: 960px; margin: 0 auto; padding: 48px 24px 32px; }
+.section-title { font-size: 1.3rem; font-weight: 600; color: #FBFAFE; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(168,85,247,0.2); display: flex; align-items: center; gap: 12px; }
+.section-title .num { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: var(--accent-light); font-size: 0.75rem; font-weight: 700; width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; }
+.section { margin-bottom: 48px; }
+.section-intro { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+.step-list { display: flex; flex-direction: column; gap: 14px; }
+.step-item { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; transition: border-color .2s; }
+.step-item:hover { border-color: rgba(168,85,247,0.25); }
+.step-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; flex-wrap: wrap; }
+.step-num { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--accent-light); background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2); padding: 6px 12px; border-radius: 6px; min-width: 50px; text-align: center; }
+.step-title { font-weight: 600; font-size: 0.95rem; flex: 1; color: #FBFAFE; }
+.step-body { padding: 0 20px 18px; border-top: 1px solid rgba(255,255,255,0.05); }
+.step-items { list-style: none; padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.step-items li { font-size: 0.87rem; color: var(--text-muted); padding-left: 18px; position: relative; }
+.step-items li::before { content: '>'; position: absolute; left: 0; top: 0; color: var(--accent); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+.step-items li strong { color: var(--text); font-weight: 600; }
+.step-tip { background: rgba(168,85,247,0.06); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 14px; font-size: 0.85rem; color: var(--accent-light); }
+.step-tip strong { color: var(--accent); }
+.step-ok { background: rgba(52,211,153,0.06); border-left: 3px solid var(--green); border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 14px; font-size: 0.85rem; color: #86EFAC; }
+.step-ok strong { color: var(--green); }
+.ref-block { background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px 22px; margin-bottom: 14px; }
+.ref-block h3 { font-size: 1.05rem; color: #FBFAFE; margin-bottom: 10px; font-weight: 600; }
+.ref-block p, .ref-block li { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.ref-block p { margin-bottom: 8px; }
+.ref-block ul { padding-left: 18px; }
+.ref-block a { color: var(--accent-light); text-decoration: none; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; background: var(--card); border-radius: 8px; overflow: hidden; }
+.table th { text-align: left; padding: 10px 14px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-muted); }
+.table tr:last-child td { border-bottom: none; }
+.table td:first-child { color: var(--text); font-weight: 500; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--accent-light); }
+footer { text-align: center; padding: 28px 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.78rem; color: var(--text-muted); margin-top: 40px; }
+footer a { color: var(--accent-light); text-decoration: none; }
+@media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: 1.8rem; } .main { padding: 32px 18px; } nav { padding: 12px 18px; gap: 18px; } .nav-badge { margin-left: 0; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index-complet.html" class="nav-logo">Cockpit'Gest Docs</a>
+  <a href="index-complet.html">Accueil</a>
+  <a href="notice-utilisation.html">Notice</a>
+  <a href="ref-faq.html">FAQ</a>
+  <span class="nav-badge">v0.1</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">SC&Eacute;NARIO &middot; AGENCE DE COMMUNICATION</div>
+  <span class="emoji">&#127970;</span>
+  <h1>Agence : accueillir un nouveau client</h1>
+  <p>Le parcours complet d'une agence de communication qui prend en main un nouveau client dans Cockpit'Gest : de l'ouverture de son espace jusqu'au bilan partag&eacute;. Chaque &eacute;tape indique ce qui est disponible aujourd'hui.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Multi-entreprise isol&eacute;</span>
+    <span class="hero-tag">Validation client</span>
+    <span class="hero-tag">ROI par canal</span>
+    <span class="hero-tag">De l'onboarding au bilan</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-value">&#127970;</div><div class="kpi-label">Vu c&ocirc;t&eacute; agence</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#128274;</div><div class="kpi-label">Espace isol&eacute;</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#128273;</div><div class="kpi-label">Validation client</div></div>
+  <div class="kpi-card"><div class="kpi-value">&#128200;</div><div class="kpi-label">ROI prouv&eacute;</div></div>
+</div>
+
+<div class="main">
+
+  <div class="section" id="contexte">
+    <div class="section-title"><span class="num">1</span> Le contexte</div>
+    <div class="ref-block">
+      <h3>Vous &ecirc;tes une agence, un nouveau client arrive</h3>
+      <p>L'agence <em>Studio Vir&eacute;e</em> vient de signer un nouveau client, <em>La Boulange du Coin</em>.
+         Objectif : reprendre sa communication en main, la faire valider par le client, publier sur ses canaux,
+         et prouver ce que &ccedil;a rapporte &mdash; sans m&eacute;langer ce client avec les autres. Voici le parcours,
+         pas &agrave; pas, dans Cockpit'Gest.</p>
+    </div>
+  </div>
+
+  <div class="section" id="espace">
+    <div class="section-title"><span class="num">2</span> Ouvrir l'espace du client &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">Chaque client vit dans un espace isol&eacute;.</p>
+    <div class="ref-block">
+      <h3>Un espace d&eacute;di&eacute;, s&eacute;par&eacute; des autres</h3>
+      <p>L'agence cr&eacute;e un espace pour <em>La Boulange du Coin</em> : gr&acirc;ce au
+         <strong>multi-entreprise isol&eacute;</strong>, ses donn&eacute;es ne crois&eacute;ent jamais celles des autres
+         clients. L'<a href="com-onboarding.html">onboarding guid&eacute;</a> du premier acc&egrave;s met l'espace en route
+         en quelques minutes (entreprise, charte, premiers canaux).</p>
+    </div>
+  </div>
+
+  <div class="section" id="reprise">
+    <div class="section-title"><span class="num">3</span> Reprendre ses donn&eacute;es &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">On repart de l'existant du client, sans ressaisie.</p>
+    <div class="ref-block">
+      <h3>Import des contacts et prospects</h3>
+      <p>Le client a d&eacute;j&agrave; un fichier clients et une liste de prospects. L'agence les
+         <a href="com-import.html">importe</a> (CSV / Excel) dans l'espace d&eacute;di&eacute;. <a href="com-elliot.html">Elliot</a>
+         signale les doublons &agrave; la cr&eacute;ation des fiches. L'espace est op&eacute;rationnel d&egrave;s le premier jour.</p>
+    </div>
+  </div>
+
+  <div class="section" id="canaux">
+    <div class="section-title"><span class="num">4</span> D&eacute;clarer ses m&eacute;dias &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">O&ugrave; ce client communique-t-il ?</p>
+    <div class="ref-block">
+      <h3>Les canaux du client</h3>
+      <p>Dans <a href="com-canaux.html">Canaux de diffusion</a>, l'agence enregistre les m&eacute;dias du client
+         (sa page r&eacute;seaux sociaux, sa newsletter, son blog&hellip;) et consigne le <strong>consentement</strong>
+         RGPD de ses contacts. Ces canaux seront les cibles des publications.</p>
+    </div>
+  </div>
+
+  <div class="section" id="capter">
+    <div class="section-title"><span class="num">5</span> Capter et qualifier les leads &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">Faire entrer de nouveaux prospects, proprement.</p>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">A</span>
+          <span class="step-title">Capture web</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>Un <a href="com-pipeline.html">formulaire public</a> d&eacute;pose les nouveaux leads du client dans son
+          pipeline, avec leur source.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">B</span>
+          <span class="step-title">Qualification</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>L'agence suit chaque lead dans le kanban ; Elliot <strong>r&eacute;sume</strong> un lead et <strong>sugg&egrave;re
+          la prochaine action</strong>. L'agence valide.</li>
+          </ul>
+          <div class="step-ok"><strong>C&ocirc;t&eacute; agence :</strong> vous travaillez le pipeline du client sans quitter son espace.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="produire">
+    <div class="section-title"><span class="num">6</span> Produire une communication &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.12);color:#38BDF8;border:1px solid rgba(56,189,248,.4);white-space:nowrap">Partiel</span></div>
+    <p class="section-intro">Le c&oelig;ur du m&eacute;tier d'agence.</p>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">A</span>
+          <span class="step-title">R&eacute;diger</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>Depuis <a href="com-contenus.html">Contenus &amp; SEO</a>, l'agence cr&eacute;e le contenu et le place au calendrier.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">B</span>
+          <span class="step-title">Illustrer</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>Images via la banque <strong>Pixabay</strong> int&eacute;gr&eacute;e, ou <strong>cliquer-d&eacute;poser</strong>
+          les visuels fournis par le client.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-header">
+          <span class="step-num">C</span>
+          <span class="step-title">Retoucher &amp; d&eacute;cliner</span>
+        </div>
+        <div class="step-body">
+          <ul class="step-items">
+            <li>La <strong>retouche de texte assist&eacute;e</strong> et la <strong>d&eacute;clinaison automatique</strong> par
+          m&eacute;dia arrivent bient&ocirc;t ; en attendant, l'agence adapte le message par canal &agrave; la main.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="valider">
+    <div class="section-title"><span class="num">7</span> Faire valider par le client &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">L'&eacute;tape qui change la vie d'une agence.</p>
+    <div class="ref-block">
+      <h3>Le portail client</h3>
+      <p>L'agence partage le contenu dans le <a href="com-portail-client.html">portail client</a> : <em>La Boulange
+         du Coin</em> <strong>valide en un clic</strong> (ou demande une modification), sans acc&eacute;der au reste du
+         cockpit. Fini les allers-retours par e-mail : la validation est trac&eacute;e.</p>
+    </div>
+  </div>
+
+  <div class="section" id="publier">
+    <div class="section-title"><span class="num">8</span> Planifier &amp; publier &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.12);color:#38BDF8;border:1px solid rgba(56,189,248,.4);white-space:nowrap">Partiel</span></div>
+    <p class="section-intro">Mettre en ligne sur les canaux du client.</p>
+    <div class="ref-block">
+      <h3>Planification disponible, publication automatique bient&ocirc;t</h3>
+      <p>Une fois valid&eacute;, le contenu est <strong>planifi&eacute;</strong> sur les canaux du client. La
+         <strong>publication automatique</strong> (r&eacute;seaux) et l'<strong>envoi</strong> d'e-mails arrivent
+         bient&ocirc;t ; d'ici l&agrave;, la planification pr&eacute;pare tout et l'envoi se d&eacute;clenchera &agrave;
+         l'activation.</p>
+    </div>
+  </div>
+
+  <div class="section" id="rendre-compte">
+    <div class="section-title"><span class="num">9</span> Mesurer et rendre compte &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">Prouver la valeur au client.</p>
+    <div class="ref-block">
+      <h3>ROI et bilan partageable</h3>
+      <p>Le <a href="com-cockpit.html">Cockpit</a> relie chaque lead &agrave; sa source puis au chiffre d'affaires :
+         l'agence montre le <strong>ROI par canal</strong> du client. Le <a href="com-portail-client.html">portail</a>
+         pr&eacute;sente un <strong>bilan partageable</strong> &mdash; de quoi justifier la prestation sans reconstruire
+         un rapport &agrave; la main.</p>
+    </div>
+  </div>
+
+  <div class="section" id="relancer">
+    <div class="section-title"><span class="num">10</span> Ne rien laisser retomber &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">Tenir le rythme sur tous les clients.</p>
+    <div class="ref-block">
+      <h3>Relances &amp; actions dues</h3>
+      <p>Les <a href="com-partenaires.html">actions dues et en retard</a> (leads, partenaires) remontent au m&ecirc;me
+         endroit, avec leur date. L'agence voit d'un coup d'&oelig;il ce qu'il reste &agrave; faire pour ce client.</p>
+    </div>
+  </div>
+
+  <div class="section" id="multi">
+    <div class="section-title"><span class="num">11</span> Jongler entre plusieurs clients &nbsp;<span style="font-family:var(--mono,monospace);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(52,211,153,.14);color:#34D399;border:1px solid rgba(52,211,153,.4);white-space:nowrap">Disponible</span></div>
+    <p class="section-intro">La r&eacute;alit&eacute; d'une agence.</p>
+    <div class="ref-block">
+      <h3>Un cockpit, plusieurs espaces</h3>
+      <p>Chaque client a son espace isol&eacute; ; l'agence bascule de l'un &agrave; l'autre sans risque de m&eacute;lange.
+         Le m&ecirc;me parcours se rejoue pour chaque nouveau client sign&eacute;.</p>
+    </div>
+  </div>
+
+  <div class="section" id="suite">
+    <div class="section-title"><span class="num">12</span> Pour aller plus loin</div>
+    <div class="ref-block">
+      <h3>Pages li&eacute;es</h3>
+      <p>&bull; <a href="guide-creer-communication.html">Cr&eacute;er et d&eacute;cliner une communication</a> &mdash; le d&eacute;tail de l'&eacute;tape de production.</p>
+      <p>&bull; <a href="com-portail-client.html">Portail client</a> &mdash; la validation et le bilan c&ocirc;t&eacute; client.</p>
+      <p>&bull; <a href="philosophie.html">Philosophie &amp; objectifs</a> &mdash; l'esprit de l'outil.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Cockpit'Gest &mdash; No Sage's Editor &mdash; v0.1 &middot; Documentation utilisateur
+  <br>
+  &#128231; <a href="mailto:contact@no-sages-editor.com">contact@no-sages-editor.com</a>
+  &middot;
+  <a href="index-complet.html">&larr; Documentation</a>
+  &middot;
+  <a href="juridique.html">Juridique</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel anime - Prendre en main mon espace - Cockpit'Gest</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#1A1226; --surface:#211A2E; --surface-2:#2A2138; --win:#1E1729; --field:#160F22;
+  --accent:#A855F7; --accent-light:#C084FC; --accent-pale:#E9D5FF;
+  --info:#67E8F9; --ref:#818CF8; --green:#6EE7B7; --red:#FCA5A5;
+  --text:#E8E3F0; --text-muted:#A99FB8; --border:#34293F;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--base);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-light);text-decoration:none}
+code{font-family:var(--mono);font-size:.82em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--accent-light)}
+nav{position:sticky;top:0;z-index:100;background:rgba(26,18,38,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,85,247,.22);padding:14px 32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.nav-logo{font-family:var(--sans);font-size:1.1rem;color:var(--accent-light);font-weight:700}
+nav a{color:var(--text-muted);font-size:.85rem;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--accent-light)}
+.nav-badge{margin-left:auto;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.hero{background:linear-gradient(135deg,#1A1226 0%,#211A2E 50%,#1A1226 100%);border-bottom:1px solid rgba(168,85,247,.15);padding:46px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.10) 0%,transparent 70%);pointer-events:none}
+.hero-label{display:inline-block;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:var(--accent-light);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px;position:relative;z-index:1}
+.hero h1{font-family:var(--sans);font-size:2.1rem;font-weight:700;color:#F6F2FB;margin-bottom:10px;letter-spacing:-.01em;position:relative;z-index:1}
+.hero p{color:var(--text-muted);font-size:.92rem;max-width:600px;margin:0 auto;position:relative;z-index:1}
+.main{max-width:920px;margin:0 auto;padding:34px 20px 48px}
+.player{background:var(--surface);border:1px solid rgba(168,85,247,.25);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.stage{position:relative;background:#120C1B;aspect-ratio:16/9;overflow:hidden}
+.screen{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;padding:26px;display:flex;flex-direction:column;gap:14px}
+.screen.active{opacity:1;transform:none}
+.win{background:var(--win);border:1px solid rgba(255,255,255,.08);border-radius:10px;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.win-bar{background:var(--surface-2);border-bottom:1px solid rgba(255,255,255,.06);padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-muted)}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.win-title{margin-left:10px;font-family:var(--mono);font-size:.74rem;color:var(--text-muted)}
+.win-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.field{background:var(--field);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:9px 12px;font-size:.82rem;color:var(--text)}
+.lbl{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:3px}
+.mono{font-family:var(--mono);color:var(--accent-light)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(129,140,248,.14);border:1px solid rgba(129,140,248,.35);color:#C7D2FE;border-radius:16px;padding:4px 12px;font-size:.78rem;width:max-content}
+.chip.accent{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.4);color:var(--accent-light)}
+.toggle{display:flex;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;width:max-content}
+.toggle span{padding:7px 14px;font-size:.8rem;color:var(--text-muted)}
+.toggle span.on{background:rgba(168,85,247,.18);color:var(--accent-light)}
+.btn-send{align-self:flex-end;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);font-weight:600;font-size:.82rem;padding:9px 18px;border-radius:8px}
+.btn-send.accent{background:var(--accent);color:#1A1226;font-weight:700;border-color:var(--accent)}
+.status{display:flex;align-items:center;gap:10px;font-size:.85rem;flex-wrap:wrap}
+.pill{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:12px}
+.pill.cur{background:rgba(168,85,247,.15);color:var(--accent-light);border:1px solid rgba(168,85,247,.3)}
+.pill.done{background:rgba(110,231,183,.12);color:var(--green);border:1px solid rgba(110,231,183,.25)}
+.pill.warn{background:rgba(254,188,46,.12);color:#FEBC2E;border:1px solid rgba(254,188,46,.3)}
+.bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-light))}
+.muted{color:var(--text-muted);font-size:.8rem}
+.big{font-family:var(--sans);font-size:1.1rem;font-weight:600;color:#F6F2FB}
+.urlbar{font-family:var(--mono);font-size:.8rem;background:var(--field);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:11px 12px;color:var(--text);word-break:break-all}
+.hl{position:relative}
+.hl::after{content:'';position:absolute;inset:-6px;border:2px solid var(--accent);border-radius:10px;animation:pulse 1.6s infinite;pointer-events:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,85,247,.45);opacity:1}70%{box-shadow:0 0 0 10px rgba(168,85,247,0);opacity:.7}100%{box-shadow:0 0 0 0 rgba(168,85,247,0);opacity:1}}
+.nav-side{display:flex;flex-direction:column;gap:5px}
+.nav-grp{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin:6px 0 2px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;font-size:.8rem;color:var(--text)}
+.nav-item.on{background:rgba(168,85,247,.18);color:var(--accent-light);font-weight:600}
+.nav-item .ic{width:14px;height:14px;border-radius:4px;background:rgba(168,85,247,.3);flex-shrink:0}
+.list-row{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid rgba(255,255,255,.08);border-radius:7px;padding:9px 12px;font-size:.82rem}
+.grip{color:var(--text-muted);font-family:var(--mono);cursor:grab;letter-spacing:-2px}
+.legende{position:absolute;left:18px;top:18px;z-index:5;background:rgba(26,18,38,.85);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:6px 12px;border-radius:8px;backdrop-filter:blur(6px);max-width:70%}
+.stepnum{position:absolute;right:18px;top:18px;z-index:5;font-family:var(--mono);font-size:.74rem;color:var(--accent-light);background:rgba(26,18,38,.85);border:1px solid rgba(168,85,247,.3);padding:5px 10px;border-radius:8px}
+.subtitle{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(to top,rgba(18,12,27,.96),rgba(18,12,27,.6) 70%,transparent);padding:30px 22px 16px;font-size:.92rem;color:#F4EFFA;text-align:center}
+.controls{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface-2);border-top:1px solid rgba(255,255,255,.06)}
+.ctrl-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.85rem;cursor:pointer;font-family:inherit;transition:.15s}
+.ctrl-btn:hover{border-color:rgba(168,85,247,.5);color:var(--accent-light)}
+.ctrl-btn.play{background:var(--accent);color:#1A1226;font-weight:700;border-color:var(--accent)}
+.progress{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s linear}
+.counter{font-family:var(--mono);font-size:.78rem;color:var(--text-muted);min-width:42px;text-align:right}
+.section-title{font-family:var(--sans);font-size:1.25rem;font-weight:600;color:#F6F2FB;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(168,85,247,.2);display:flex;align-items:center;gap:12px}
+.section-title .num{background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);color:var(--accent-light);font-size:.72rem;font-weight:700;min-width:28px;height:28px;padding:0 6px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.script{display:flex;flex-direction:column;gap:14px;counter-reset:sc}
+.sc{counter-increment:sc;background:var(--surface);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.sc::before{content:counter(sc,decimal-leading-zero);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:8px;background:var(--base);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.sc .t{font-weight:600;color:#F6F2FB;margin-bottom:3px}
+.sc .vo{color:var(--text);font-size:.92rem}
+.sc .ec{color:var(--text-muted);font-size:.8rem;margin-top:5px}
+.sc .ec b{color:var(--accent-light);font-weight:600}
+.tip{background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.3);color:#A5EEFA;border-radius:8px;padding:12px 14px;font-size:.86rem;margin-top:18px}
+.tip b{color:#F6F2FB}
+footer{text-align:center;padding:30px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;color:var(--text-muted);margin-top:40px;line-height:1.8}
+@media(max-width:600px){.hero h1{font-size:1.6rem}.subtitle{font-size:.82rem}.legende{font-size:.66rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index-complet.html" class="nav-logo">Cockpit'Gest Docs</a>
+  <a href="index-complet.html">Accueil</a>
+  <a href="scenarios/index.html">Parcours types</a>
+  <a href="ref-faq.html">FAQ</a>
+  <span class="nav-badge">v0.1</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Prise en main</div>
+  <h1>Prendre en main mon espace</h1>
+  <p>Se rep&eacute;rer dans Cockpit'Gest : la navigation, la zone de travail et la logique d'ensemble, pour tout nouvel utilisateur.</p>
+</div>
+
+<div class="main">
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <div class="legende" id="legende"></div>
+      <div class="stepnum" id="stepnum"></div>
+
+      <!-- 1. Cockpit d'accueil -->
+      <div class="screen" data-i="0">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Cockpit'Gest &mdash; Cockpit</span></div>
+          <div class="win-body" style="gap:10px;justify-content:flex-start">
+            <div class="toggle hl"><span class="on">Leads</span><span>Chiffre d'affaires</span></div>
+            <div class="row" style="gap:8px">
+              <div class="field" style="text-align:center"><span class="lbl">Pilotes payants</span><span class="big">3</span></div>
+              <div class="field" style="text-align:center"><span class="lbl">Demandes de d&eacute;mo</span><span class="big">4</span></div>
+              <div class="field" style="text-align:center"><span class="lbl">Abonn&eacute;s newsletter</span><span class="big">12</span></div>
+              <div class="field" style="text-align:center"><span class="lbl">Followers LinkedIn</span><span class="big">60</span></div>
+            </div>
+            <div class="muted">Vue d'ensemble : les leads du moment et le chiffre d'affaires, avec la r&eacute;partition par canal.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Barre laterale -->
+      <div class="screen" data-i="1">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Navigation &mdash; modules</span></div>
+          <div class="win-body" style="justify-content:flex-start">
+            <div class="row" style="gap:16px">
+              <div class="nav-side">
+                <div class="nav-grp">Pilotage</div>
+                <div class="nav-item on"><span class="ic"></span>Cockpit</div>
+                <div class="nav-item"><span class="ic"></span>Pipeline</div>
+                <div class="nav-item"><span class="ic"></span>Relances</div>
+              </div>
+              <div class="nav-side">
+                <div class="nav-grp">Leviers comm &amp; marketing</div>
+                <div class="nav-item"><span class="ic"></span>Contenu &amp; SEO</div>
+                <div class="nav-item"><span class="ic"></span>R&eacute;seaux sociaux</div>
+                <div class="nav-item"><span class="ic"></span>&Eacute;v&eacute;nements</div>
+              </div>
+              <div class="nav-side">
+                <div class="nav-grp">Gestion</div>
+                <div class="nav-item"><span class="ic"></span>Tiers</div>
+                <div class="nav-item"><span class="ic"></span>Devis</div>
+                <div class="nav-item"><span class="ic"></span>Factures</div>
+              </div>
+            </div>
+            <div class="muted">La barre lat&eacute;rale regroupe les modules par usage : acquisition, production et gestion.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Barre superieure -->
+      <div class="screen" data-i="2">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Barre sup&eacute;rieure</span></div>
+          <div class="win-body" style="gap:10px;justify-content:flex-start">
+            <div class="row">
+              <div class="field"><span class="lbl">Espace courant</span>Cockpit'Gest &middot; <span class="mono">ADMIN</span></div>
+              <div class="field hl"><span class="lbl">Aide contextuelle</span>Disponible sur chaque &eacute;cran</div>
+            </div>
+            <div class="row">
+              <div class="field" style="text-align:center"><span class="lbl">Taille du texte</span>A- &middot; 15px &middot; A+</div>
+              <div class="field" style="text-align:center"><span class="lbl">Plein &eacute;cran</span>Mode pr&eacute;sentation</div>
+              <div class="field" style="text-align:center"><span class="lbl">Session</span>D&eacute;connexion</div>
+            </div>
+            <div class="muted">En haut : l'espace courant, l'aide contextuelle, le confort de lecture et la session.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Zone centrale -->
+      <div class="screen" data-i="3">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Zone de travail</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="row" style="gap:8px">
+              <span class="chip accent">Tous</span><span class="chip">En cours</span><span class="chip">Termin&eacute;s</span>
+            </div>
+            <div class="list-row hl"><span style="flex:1">&Eacute;l&eacute;ment de la liste</span><span class="pill cur">En cours</span></div>
+            <div class="list-row"><span style="flex:1">&Eacute;l&eacute;ment de la liste</span><span class="pill done">Termin&eacute;</span></div>
+            <div class="list-row"><span style="flex:1">&Eacute;l&eacute;ment de la liste</span><span class="pill warn">&Agrave; traiter</span></div>
+            <div class="muted">Au centre : une liste filtrable, des statuts lisibles et les actions &agrave; port&eacute;e.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Listes reordonnables -->
+      <div class="screen" data-i="4">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Ordre personnalis&eacute;</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="list-row hl"><span class="grip">&#8942;&#8942;</span><span style="flex:1">Priorit&eacute; remont&eacute;e &mdash; glisser pour r&eacute;ordonner</span></div>
+            <div class="list-row"><span class="grip">&#8942;&#8942;</span><span style="flex:1">&Eacute;l&eacute;ment suivant</span></div>
+            <div class="list-row"><span class="grip">&#8942;&#8942;</span><span style="flex:1">&Eacute;l&eacute;ment suivant</span></div>
+            <div class="muted">Beaucoup de listes se r&eacute;ordonnent &agrave; la main : l'ordre que vous donnez est conserv&eacute;.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Pas de suppression definitive -->
+      <div class="screen" data-i="5">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Archivage &amp; corbeille</span></div>
+          <div class="win-body" style="gap:10px">
+            <div class="status"><span class="big">&Eacute;l&eacute;ment retir&eacute;</span> <span class="pill warn">Archiv&eacute;</span></div>
+            <div class="field hl">Mis &agrave; la corbeille &mdash; <span class="mono">r&eacute;cup&eacute;rable</span></div>
+            <div class="muted">Rien ne se perd par accident : on archive ou on met &agrave; la corbeille, jamais de suppression s&egrave;che.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Espace isole -->
+      <div class="screen" data-i="6">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Cloisonnement des donn&eacute;es</span></div>
+          <div class="win-body" style="gap:10px">
+            <div class="row" style="gap:8px">
+              <div class="field" style="text-align:center"><span class="lbl">Votre espace</span>Isol&eacute;</div>
+              <div class="field" style="text-align:center"><span class="lbl">Chaque client</span>S&eacute;par&eacute;</div>
+            </div>
+            <div class="status"><span class="big">Donn&eacute;es cloisonn&eacute;es</span> <span class="pill done">Chacun chez soi</span></div>
+            <div class="muted">Votre espace est cloisonn&eacute; : vos donn&eacute;es et celles de chaque client restent s&eacute;par&eacute;es.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtitle" id="subtitle"></div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="prev">&#9664; Pr&eacute;c&eacute;dent</button>
+      <button class="ctrl-btn play" id="play">&#9208; Pause</button>
+      <button class="ctrl-btn" id="next">Suivant &#9654;</button>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="counter" id="counter">1 / 7</div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="num">VO</span> Script narr&eacute; &mdash; commentaires voix off</div>
+  <p class="muted" style="margin-bottom:14px">&Agrave; lire en voix off pendant l'enregistrement de l'&eacute;cran.</p>
+  <div class="script" id="script"></div>
+
+  <div class="tip"><b>Le principe.</b> Cockpit'Gest rassemble pilotage, leviers marketing et gestion dans un seul espace, <b>cloisonn&eacute;</b> et sans suppression s&egrave;che. Prenez le temps de parcourir la barre lat&eacute;rale : chaque module ouvre sa propre zone de travail.</div>
+
+</div>
+
+<footer>
+  Cockpit'Gest &mdash; No Sage's Editor &middot; v0.1 &middot; Tutoriel &laquo; Prendre en main mon espace &raquo; &middot; <a href="scenarios/index.html">Tous les parcours types</a><br>
+  contact@no-sages-editor.com
+</footer>
+
+<script>
+const steps = [
+  { "titre": "Le cockpit d'accueil", "legende": "\u00c9tape 1 \u2014 Cockpit", "vo": "Au premier acc\u00e8s, le cockpit donne la vue d'ensemble : les leads du moment et le chiffre d'affaires, avec la r\u00e9partition par canal. Une bascule passe d'une lecture \u00e0 l'autre sans quitter l'\u00e9cran.", "ec": "Cockpit \u2192 bascule Leads / Chiffre d'affaires." },
+  { "titre": "La barre lat\u00e9rale", "legende": "\u00c9tape 2 \u2014 Modules", "vo": "\u00c0 gauche, la barre lat\u00e9rale regroupe les modules par usage : l'acquisition, la production et la gestion. Chaque entr\u00e9e ouvre son espace de travail.", "ec": "Barre lat\u00e9rale \u2192 modules par groupe." },
+  { "titre": "La barre sup\u00e9rieure", "legende": "\u00c9tape 3 \u2014 Barre sup\u00e9rieure", "vo": "En haut, l'espace courant, l'aide contextuelle disponible sur chaque \u00e9cran, le confort de lecture et la d\u00e9connexion.", "ec": "Barre sup\u00e9rieure \u2192 espace, aide, session." },
+  { "titre": "La zone centrale", "legende": "\u00c9tape 4 \u2014 Zone de travail", "vo": "Au centre, la zone de travail : une liste filtrable, des statuts lisibles et les actions directement \u00e0 port\u00e9e. C'est l\u00e0 que tout se fait, module par module.", "ec": "Zone centrale \u2192 liste + filtres." },
+  { "titre": "Les listes r\u00e9ordonnables", "legende": "\u00c9tape 5 \u2014 Ordre personnalis\u00e9", "vo": "Beaucoup de listes se r\u00e9ordonnent \u00e0 la main : un glisser suffit pour remonter une priorit\u00e9. L'ordre que vous donnez est conserv\u00e9.", "ec": "Liste \u2192 glisser pour r\u00e9ordonner." },
+  { "titre": "Pas de suppression d\u00e9finitive", "legende": "\u00c9tape 6 \u2014 Archivage", "vo": "Rien ne se perd par accident : on archive ou on met \u00e0 la corbeille, jamais de suppression s\u00e8che. Un \u00e9l\u00e9ment retir\u00e9 reste r\u00e9cup\u00e9rable.", "ec": "Archivage / corbeille \u2192 r\u00e9versible." },
+  { "titre": "Votre espace est isol\u00e9", "legende": "\u00c9tape 7 \u2014 Cloisonnement", "vo": "Enfin, votre espace est cloisonn\u00e9 : vos donn\u00e9es et celles de chaque client restent s\u00e9par\u00e9es. Vous travaillez \u00e0 l'abri, chacun chez soi.", "ec": "Espace \u2192 donn\u00e9es cloisonn\u00e9es." }
+];
+const screens=[...document.querySelectorAll('.screen')];
+const legende=document.getElementById('legende');const stepnum=document.getElementById('stepnum');
+const subtitle=document.getElementById('subtitle');const prog=document.getElementById('prog');
+const counter=document.getElementById('counter');const playBtn=document.getElementById('play');
+let i=0, playing=true, t0=0, raf=null;const DUR=7000;
+function render(){
+  screens.forEach((s,k)=>s.classList.toggle('active',k===i));
+  legende.textContent=steps[i].legende;stepnum.textContent=(i+1)+' / '+steps.length;
+  subtitle.textContent=steps[i].vo;counter.textContent=(i+1)+' / '+steps.length;
+}
+function go(n){ i=(n+steps.length)%steps.length; t0=performance.now(); render(); }
+function tick(now){ if(playing){ const e=now-t0; let pct=Math.min(e/DUR,1); prog.style.width=(pct*100)+'%'; if(pct>=1){ go(i+1); } } raf=requestAnimationFrame(tick); }
+function setPlay(p){ playing=p; playBtn.textContent=p?'\u23f8 Pause':'\u25b6 Lecture'; playBtn.classList.toggle('play',p); if(p)t0=performance.now()-(parseFloat(prog.style.width||0)/100*DUR); }
+document.getElementById('prev').onclick=()=>{go(i-1)};document.getElementById('next').onclick=()=>{go(i+1)};
+playBtn.onclick=()=>setPlay(!playing);
+document.getElementById('script').innerHTML=steps.map(s=>`<div class="sc"><div class="t">${s.titre}</div><div class="vo">\u00ab ${s.vo} \u00bb</div><div class="ec"><b>\u00c0 l'\u00e9cran :</b> ${s.ec}</div></div>`).join('');
+go(0); raf=requestAnimationFrame(tick);
+</script>
+</body>
+</html>

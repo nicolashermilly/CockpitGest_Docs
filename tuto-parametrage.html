@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoriel anime - Parametrer mon entreprise - Cockpit'Gest</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#1A1226; --surface:#211A2E; --surface-2:#2A2138; --win:#1E1729; --field:#160F22;
+  --accent:#A855F7; --accent-light:#C084FC; --accent-pale:#E9D5FF;
+  --info:#67E8F9; --ref:#818CF8; --green:#6EE7B7; --red:#FCA5A5;
+  --text:#E8E3F0; --text-muted:#A99FB8; --border:#34293F;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--base);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-light);text-decoration:none}
+code{font-family:var(--mono);font-size:.82em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--accent-light)}
+nav{position:sticky;top:0;z-index:100;background:rgba(26,18,38,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(168,85,247,.22);padding:14px 32px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.nav-logo{font-family:var(--sans);font-size:1.1rem;color:var(--accent-light);font-weight:700}
+nav a{color:var(--text-muted);font-size:.85rem;font-weight:500;transition:color .2s}
+nav a:hover{color:var(--accent-light)}
+.nav-badge{margin-left:auto;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600}
+.hero{background:linear-gradient(135deg,#1A1226 0%,#211A2E 50%,#1A1226 100%);border-bottom:1px solid rgba(168,85,247,.15);padding:46px 24px 36px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.10) 0%,transparent 70%);pointer-events:none}
+.hero-label{display:inline-block;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:var(--accent-light);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:14px;position:relative;z-index:1}
+.hero h1{font-family:var(--sans);font-size:2.1rem;font-weight:700;color:#F6F2FB;margin-bottom:10px;letter-spacing:-.01em;position:relative;z-index:1}
+.hero p{color:var(--text-muted);font-size:.92rem;max-width:600px;margin:0 auto;position:relative;z-index:1}
+.main{max-width:920px;margin:0 auto;padding:34px 20px 48px}
+.player{background:var(--surface);border:1px solid rgba(168,85,247,.25);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.stage{position:relative;background:#120C1B;aspect-ratio:16/9;overflow:hidden}
+.screen{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;padding:26px;display:flex;flex-direction:column;gap:14px}
+.screen.active{opacity:1;transform:none}
+.win{background:var(--win);border:1px solid rgba(255,255,255,.08);border-radius:10px;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.win-bar{background:var(--surface-2);border-bottom:1px solid rgba(255,255,255,.06);padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--text-muted)}
+.dot{width:9px;height:9px;border-radius:50%}
+.dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
+.win-title{margin-left:10px;font-family:var(--mono);font-size:.74rem;color:var(--text-muted)}
+.win-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.field{background:var(--field);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:9px 12px;font-size:.82rem;color:var(--text)}
+.lbl{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:3px}
+.mono{font-family:var(--mono);color:var(--accent-light)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(129,140,248,.14);border:1px solid rgba(129,140,248,.35);color:#C7D2FE;border-radius:16px;padding:4px 12px;font-size:.78rem;width:max-content}
+.chip.accent{background:rgba(168,85,247,.14);border-color:rgba(168,85,247,.4);color:var(--accent-light)}
+.card{background:var(--field);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.card .ct{font-weight:600;color:#F6F2FB;font-size:.86rem}
+.card .cs{color:var(--text-muted);font-size:.74rem;line-height:1.4}
+.grp-label{font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-light);font-weight:600}
+.toggle{display:flex;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;width:max-content}
+.toggle span{padding:7px 14px;font-size:.8rem;color:var(--text-muted)}
+.toggle span.on{background:rgba(168,85,247,.18);color:var(--accent-light)}
+.status{display:flex;align-items:center;gap:10px;font-size:.85rem;flex-wrap:wrap}
+.pill{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:12px}
+.pill.cur{background:rgba(168,85,247,.15);color:var(--accent-light);border:1px solid rgba(168,85,247,.3)}
+.pill.done{background:rgba(110,231,183,.12);color:var(--green);border:1px solid rgba(110,231,183,.25)}
+.pill.warn{background:rgba(254,188,46,.12);color:#FEBC2E;border:1px solid rgba(254,188,46,.3)}
+.muted{color:var(--text-muted);font-size:.8rem}
+.big{font-family:var(--sans);font-size:1.1rem;font-weight:600;color:#F6F2FB}
+.hl{position:relative}
+.hl::after{content:'';position:absolute;inset:-6px;border:2px solid var(--accent);border-radius:10px;animation:pulse 1.6s infinite;pointer-events:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(168,85,247,.45);opacity:1}70%{box-shadow:0 0 0 10px rgba(168,85,247,0);opacity:.7}100%{box-shadow:0 0 0 0 rgba(168,85,247,0);opacity:1}}
+.legende{position:absolute;left:18px;top:18px;z-index:5;background:rgba(26,18,38,.85);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);font-size:.74rem;font-weight:600;letter-spacing:.03em;padding:6px 12px;border-radius:8px;backdrop-filter:blur(6px);max-width:70%}
+.stepnum{position:absolute;right:18px;top:18px;z-index:5;font-family:var(--mono);font-size:.74rem;color:var(--accent-light);background:rgba(26,18,38,.85);border:1px solid rgba(168,85,247,.3);padding:5px 10px;border-radius:8px}
+.subtitle{position:absolute;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(to top,rgba(18,12,27,.96),rgba(18,12,27,.6) 70%,transparent);padding:30px 22px 16px;font-size:.92rem;color:#F4EFFA;text-align:center}
+.controls{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface-2);border-top:1px solid rgba(255,255,255,.06)}
+.ctrl-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.85rem;cursor:pointer;font-family:inherit;transition:.15s}
+.ctrl-btn:hover{border-color:rgba(168,85,247,.5);color:var(--accent-light)}
+.ctrl-btn.play{background:var(--accent);color:#1A1226;font-weight:700;border-color:var(--accent)}
+.progress{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-light));transition:width .25s linear}
+.counter{font-family:var(--mono);font-size:.78rem;color:var(--text-muted);min-width:42px;text-align:right}
+.section-title{font-family:var(--sans);font-size:1.25rem;font-weight:600;color:#F6F2FB;margin:40px 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(168,85,247,.2);display:flex;align-items:center;gap:12px}
+.section-title .num{background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);color:var(--accent-light);font-size:.72rem;font-weight:700;min-width:28px;height:28px;padding:0 6px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.script{display:flex;flex-direction:column;gap:14px;counter-reset:sc}
+.sc{counter-increment:sc;background:var(--surface);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.sc::before{content:counter(sc,decimal-leading-zero);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:8px;background:var(--base);border:1px solid rgba(168,85,247,.4);color:var(--accent-light);font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.sc .t{font-weight:600;color:#F6F2FB;margin-bottom:3px}
+.sc .vo{color:var(--text);font-size:.92rem}
+.sc .ec{color:var(--text-muted);font-size:.8rem;margin-top:5px}
+.sc .ec b{color:var(--accent-light);font-weight:600}
+.tip{background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.3);color:#A5EEFA;border-radius:8px;padding:12px 14px;font-size:.86rem;margin-top:18px}
+.tip b{color:#F6F2FB}
+footer{text-align:center;padding:30px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;color:var(--text-muted);margin-top:40px;line-height:1.8}
+@media(max-width:600px){.hero h1{font-size:1.6rem}.subtitle{font-size:.82rem}.legende{font-size:.66rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index-complet.html" class="nav-logo">Cockpit'Gest Docs</a>
+  <a href="index-complet.html">Accueil</a>
+  <a href="scenarios/index.html">Parcours types</a>
+  <a href="ref-faq.html">FAQ</a>
+  <span class="nav-badge">v0.1</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Param&eacute;trage</div>
+  <h1>Param&eacute;trer mon entreprise, ma charte et mes mod&egrave;les</h1>
+  <p>Le param&eacute;trage initial complet, groupe par groupe, avant de produire devis, factures et communications.</p>
+</div>
+
+<div class="main">
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <div class="legende" id="legende"></div>
+      <div class="stepnum" id="stepnum"></div>
+
+      <!-- 1. Hub Parametres -->
+      <div class="screen" data-i="0">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Param&egrave;tres &mdash; hub</span></div>
+          <div class="win-body" style="gap:8px;justify-content:flex-start">
+            <div class="row" style="gap:8px">
+              <div class="card hl"><span class="ct">Identit&eacute; &amp; pr&eacute;sentation</span><span class="cs">Entreprise, charte, &eacute;ditions</span></div>
+              <div class="card"><span class="ct">Marketing &amp; contenu</span><span class="cs">Canaux, segments, mod&egrave;les</span></div>
+              <div class="card"><span class="ct">Acquisition &amp; CRM</span><span class="cs">Pipeline, leads, contacts</span></div>
+            </div>
+            <div class="row" style="gap:8px">
+              <div class="card"><span class="ct">Finance &amp; facturation</span><span class="cs">TVA, paiement, comptabilit&eacute;</span></div>
+              <div class="card"><span class="ct">Int&eacute;grations</span><span class="cs">Emailing, r&eacute;seaux, plateformes</span></div>
+              <div class="card"><span class="ct">Administration</span><span class="cs">Utilisateurs, mise en service</span></div>
+            </div>
+            <div class="muted">Le hub Param&egrave;tres, organis&eacute; en groupes. On les parcourt dans l'ordre.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Identite et presentation -->
+      <div class="screen" data-i="1">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Identit&eacute; &amp; pr&eacute;sentation</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="grp-label">Identit&eacute; &amp; pr&eacute;sentation</div>
+            <div class="card hl"><span class="ct">Mon entreprise</span><span class="cs">Raison sociale, coordonn&eacute;es, identifiants</span></div>
+            <div class="card"><span class="ct">Charte graphique</span><span class="cs">Logo, couleurs et personnalisation de l'interface</span></div>
+            <div class="card"><span class="ct">&Eacute;ditions &amp; mod&egrave;les</span><span class="cs">Mod&egrave;les de documents, en-t&ecirc;tes, pied de page</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Marketing et contenu -->
+      <div class="screen" data-i="2">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Marketing &amp; contenu</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="grp-label">Marketing &amp; contenu</div>
+            <div class="card hl"><span class="ct">Canaux de diffusion</span><span class="cs">Blog, r&eacute;seaux, newsletter, presse</span></div>
+            <div class="card"><span class="ct">Verticales / segments</span><span class="cs">Cibles et segments de votre audience</span></div>
+            <div class="card"><span class="ct">Mod&egrave;les de contenu</span><span class="cs">Gabarits d'articles, posts et emails</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Acquisition et CRM -->
+      <div class="screen" data-i="3">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Acquisition &amp; CRM</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="grp-label">Acquisition &amp; CRM</div>
+            <div class="card hl"><span class="ct">&Eacute;tapes du pipeline</span><span class="cs">Colonnes et progression du pipeline leads</span></div>
+            <div class="card"><span class="ct">Sources de leads</span><span class="cs">Origines des contacts entrants</span></div>
+            <div class="card"><span class="ct">Types de contact</span><span class="cs">Client, r&eacute;f&eacute;rent, administratif...</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Finance et facturation -->
+      <div class="screen" data-i="4">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Finance &amp; facturation</span></div>
+          <div class="win-body" style="gap:8px;justify-content:flex-start">
+            <div class="grp-label">Finance &amp; facturation</div>
+            <div class="row" style="gap:8px">
+              <div class="card"><span class="ct">Taux de TVA</span><span class="cs">Applicables aux factures et devis</span></div>
+              <div class="card"><span class="ct">Modes de paiement</span><span class="cs">Moyens de r&egrave;glement accept&eacute;s</span></div>
+            </div>
+            <div class="row" style="gap:8px">
+              <div class="card"><span class="ct">Cat&eacute;gories d'articles</span><span class="cs">Catalogue d'articles et prestations</span></div>
+              <div class="card hl"><span class="ct">Comptabilit&eacute; / Comptes</span><span class="cs">Plan de comptes, comptes par d&eacute;faut</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Integrations -->
+      <div class="screen" data-i="5">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Int&eacute;grations &amp; communications</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="grp-label">Int&eacute;grations &amp; communications</div>
+            <div class="card hl"><span class="ct">Emailing (Brevo)</span><span class="cs">Connexion &agrave; la plateforme d'emailing</span></div>
+            <div class="card"><span class="ct">R&eacute;seaux sociaux</span><span class="cs">Comptes et publication sur les r&eacute;seaux</span></div>
+            <div class="card"><span class="ct">Plateformes agr&eacute;&eacute;es</span><span class="cs">R&eacute;ception de vos factures fournisseurs (RFE)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Administration et mise en service -->
+      <div class="screen" data-i="6">
+        <div class="win">
+          <div class="win-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="win-title">Administration</span></div>
+          <div class="win-body" style="gap:9px;justify-content:flex-start">
+            <div class="grp-label">Administration</div>
+            <div class="card hl"><span class="ct">Utilisateurs &amp; r&ocirc;les</span><span class="cs">Acc&egrave;s, profils et permissions</span></div>
+            <div class="card"><span class="ct">Autocontr&ocirc;le / Mise en service</span><span class="cs">Contr&ocirc;les de conformit&eacute; avant d&eacute;marrage</span></div>
+            <div class="status" style="margin-top:4px"><span class="muted">D&eacute;tail champ par champ :</span> <span class="chip accent">Registre de param&eacute;trage</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subtitle" id="subtitle"></div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="prev">&#9664; Pr&eacute;c&eacute;dent</button>
+      <button class="ctrl-btn play" id="play">&#9208; Pause</button>
+      <button class="ctrl-btn" id="next">Suivant &#9654;</button>
+      <div class="progress"><i id="prog"></i></div>
+      <div class="counter" id="counter">1 / 7</div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="num">VO</span> Script narr&eacute; &mdash; commentaires voix off</div>
+  <p class="muted" style="margin-bottom:14px">&Agrave; lire en voix off pendant l'enregistrement de l'&eacute;cran.</p>
+  <div class="script" id="script"></div>
+
+  <div class="tip"><b>Le registre de param&eacute;trage.</b> Pour l'ordre exact des groupes et le d&eacute;tail champ par champ, appuyez-vous sur le <b>registre de param&eacute;trage</b> : il fait r&eacute;f&eacute;rence. Le param&eacute;trage se fait une fois ; tout ce que vous produisez ensuite en h&eacute;rite.</div>
+
+</div>
+
+<footer>
+  Cockpit'Gest &mdash; No Sage's Editor &middot; v0.1 &middot; Tutoriel &laquo; Param&eacute;trage &raquo; &middot; <a href="scenarios/index.html">Tous les parcours types</a><br>
+  contact@no-sages-editor.com
+</footer>
+
+<script>
+const steps = [
+  { "titre": "Le hub Param\u00e8tres", "legende": "\u00c9tape 1 \u2014 Hub Param\u00e8tres", "vo": "Le param\u00e9trage se fait une fois, au d\u00e9part, depuis le hub Param\u00e8tres. Il est organis\u00e9 en groupes : identit\u00e9, marketing, acquisition, finance, int\u00e9grations, administration. On les parcourt dans l'ordre.", "ec": "Param\u00e8tres \u2192 les groupes, dans l'ordre." },
+  { "titre": "Identit\u00e9 et pr\u00e9sentation", "legende": "\u00c9tape 2 \u2014 Identit\u00e9", "vo": "Premier groupe : Mon entreprise (raison sociale, coordonn\u00e9es, identifiants), la Charte graphique (logo, couleurs, interface) et les \u00c9ditions et mod\u00e8les (en-t\u00eates, pieds de page). Tout ce que vous produisez en h\u00e9ritera.", "ec": "Entreprise, charte, \u00e9ditions et mod\u00e8les." },
+  { "titre": "Marketing et contenu", "legende": "\u00c9tape 3 \u2014 Marketing", "vo": "Ensuite, vos leviers : les canaux de diffusion (blog, r\u00e9seaux, newsletter, presse), vos verticales et segments de cible, et vos mod\u00e8les de contenu. De quoi cadrer votre communication.", "ec": "Canaux, segments, mod\u00e8les de contenu." },
+  { "titre": "Acquisition et CRM", "legende": "\u00c9tape 4 \u2014 Acquisition", "vo": "C\u00f4t\u00e9 CRM, vous r\u00e9glez les \u00e9tapes du pipeline, les sources de leads et les types de contact. Votre suivi commercial colle \u00e0 votre mani\u00e8re de travailler.", "ec": "Pipeline, sources de leads, types de contact." },
+  { "titre": "Finance et facturation", "legende": "\u00c9tape 5 \u2014 Finance", "vo": "Le groupe Finance pose les taux de TVA, les modes de paiement, les cat\u00e9gories d'articles et la comptabilit\u00e9 : plan de comptes et comptes par d\u00e9faut. C'est le socle de vos devis, factures et \u00e9critures.", "ec": "TVA, paiement, cat\u00e9gories, comptabilit\u00e9." },
+  { "titre": "Int\u00e9grations", "legende": "\u00c9tape 6 \u2014 Int\u00e9grations", "vo": "On connecte ensuite l'emailing (Brevo), les r\u00e9seaux sociaux et les plateformes agr\u00e9\u00e9es pour la r\u00e9ception de vos factures fournisseurs. L'outil dialogue avec votre \u00e9cosyst\u00e8me.", "ec": "Emailing, r\u00e9seaux, plateformes agr\u00e9\u00e9es." },
+  { "titre": "Administration et mise en service", "legende": "\u00c9tape 7 \u2014 Administration", "vo": "Enfin, l'administration : utilisateurs et r\u00f4les, et l'autocontr\u00f4le de mise en service, qui v\u00e9rifie la conformit\u00e9 avant de d\u00e9marrer. Pour le d\u00e9tail champ par champ, appuyez-vous sur le registre de param\u00e9trage.", "ec": "Utilisateurs, r\u00f4les, autocontr\u00f4le." }
+];
+const screens=[...document.querySelectorAll('.screen')];
+const legende=document.getElementById('legende');const stepnum=document.getElementById('stepnum');
+const subtitle=document.getElementById('subtitle');const prog=document.getElementById('prog');
+const counter=document.getElementById('counter');const playBtn=document.getElementById('play');
+let i=0, playing=true, t0=0, raf=null;const DUR=7000;
+function render(){
+  screens.forEach((s,k)=>s.classList.toggle('active',k===i));
+  legende.textContent=steps[i].legende;stepnum.textContent=(i+1)+' / '+steps.length;
+  subtitle.textContent=steps[i].vo;counter.textContent=(i+1)+' / '+steps.length;
+}
+function go(n){ i=(n+steps.length)%steps.length; t0=performance.now(); render(); }
+function tick(now){ if(playing){ const e=now-t0; let pct=Math.min(e/DUR,1); prog.style.width=(pct*100)+'%'; if(pct>=1){ go(i+1); } } raf=requestAnimationFrame(tick); }
+function setPlay(p){ playing=p; playBtn.textContent=p?'\u23f8 Pause':'\u25b6 Lecture'; playBtn.classList.toggle('play',p); if(p)t0=performance.now()-(parseFloat(prog.style.width||0)/100*DUR); }
+document.getElementById('prev').onclick=()=>{go(i-1)};document.getElementById('next').onclick=()=>{go(i+1)};
+playBtn.onclick=()=>setPlay(!playing);
+document.getElementById('script').innerHTML=steps.map(s=>`<div class="sc"><div class="t">${s.titre}</div><div class="vo">\u00ab ${s.vo} \u00bb</div><div class="ec"><b>\u00c0 l'\u00e9cran :</b> ${s.ec}</div></div>`).join('');
+go(0); raf=requestAnimationFrame(tick);
+</script>
+</body>
+</html>
